@@ -684,7 +684,7 @@ const LOVE={
   since:'01.01.2022',            // euer Jahrestag
   years:4,
   every:4,                       // alle 4 Herzen kommt ein Foto (16 Fotos = 64 Herzen)
-  startBg:'img/start.webp',
+  startBg:'../img/start.webp',
   quote:'Sammle unsere Herzen und finde die schönsten Momente aus vier Jahren.',
   lanes:3,                       // Anzahl Fahrspuren (3 oder 4); 0 = altes Hüpf-Spiel
   speed:240,                     // Grundtempo des Rollers
@@ -1505,7 +1505,7 @@ function groundPixel(G,dist,t){const {w,h,gy,lw,N}=G,Sg=12,ph=dist%Sg;c.fillStyl
 // ---------- Deko ----------
 // ===== Clay-Sprites =====
 const CLAY={};for(const n of ['auto-rot','auto-tuerkis','auto-gelb','van','bus','roller','palme','palme-klein','hotel','laterne','zypresse','olive','villa','turm','herz','herz-gold','herz-drei','busch','bluetenbusch','felsen','zaun','schild','liege','boot','leuchtturm']){const im=new Image(),o=CLAY[n]={r:1,mip:null};
- im.onload=()=>{const m=[im];let w=im.naturalWidth,h=im.naturalHeight,src=im;o.r=w/h;while(h>40){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,w,h);m.push(k);src=k}o.hs=m.map(e=>e.naturalHeight||e.height);o.mip=m};im.src='img/'+n+'.webp'}
+ im.onload=()=>{const m=[im];let w=im.naturalWidth,h=im.naturalHeight,src=im;o.r=w/h;while(h>40){w=Math.max(1,w>>1);h=Math.max(1,h>>1);const k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,w,h);m.push(k);src=k}o.hs=m.map(e=>e.naturalHeight||e.height);o.mip=m};im.src='../img/'+n+'.webp'}
 // Sprite mit Fusspunkt (x,y) und Hoehe h; al: 0 = links, .5 = mittig
 function spr(n,x,y,h,al=.5,flip=false,rot=0){const o=CLAY[n];if(!o.mip||h<1)return;let k=0;const px=h*RIDE_K;while(k<o.mip.length-1&&o.hs[k+1]>=px)k++;const w=h*o.r;
  if(!flip&&!rot){c.drawImage(o.mip[k],x-w*al,y-h,w,h);return}
@@ -1525,8 +1525,8 @@ function lounger(x,y,s,seed){if(s<.04)return;const h=58*s;shd(x+h*.1,y,h*.5,h*.0
 function billboard(x,y,s,seed){if(s<.04)return;const h=66*s;shd(x,y,h*.45,h*.04);spr('schild',x,y+h*.01,h);if(s<.12)return;
  const m=['♥ 4 YEARS ♥','WIR ZWEI ♥','FOREVER'][Math.floor(hsh(seed+9)*3)];c.font='800 '+h*.125+'px Karla,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#ffe3b8';c.strokeStyle='#5a2f1a';c.lineJoin='round';c.lineWidth=h*.03;c.strokeText(m,x,y-h*.655);c.fillText(m,x,y-h*.655)}
 // ===== Boden und Himmel nach dem Hintergrundbild =====
-let TEXP=.26;const TEX={};for(const n of ['asphalt','sand','wiese','weg']){const im=new Image();TEX[n]={im,p:null};im.src='img/t-'+n+'.webp'}
-const SKYIM=new Image();SKYIM.src='img/himmel.webp';
+let TEXP=.26;const TEX={};for(const n of ['asphalt','sand','wiese','weg']){const im=new Image();TEX[n]={im,p:null};im.src='../img/t-'+n+'.webp'}
+const SKYIM=new Image();SKYIM.src='../img/himmel.webp';
 const TCOL={asphalt:'#685e5c',sand:'#e9c496',wiese:'#96ac5a',weg:'#d6b8a4'};
 let skyCv=null,skyKey='';
 function sky(G,t){const {w,hy,gy}=G,key=w+'|'+hy+'|'+gy+'|'+(SKYIM.complete&&SKYIM.naturalWidth);
