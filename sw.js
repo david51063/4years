@@ -1,5 +1,5 @@
 // Offline-Cache für 4 Years. Bei Änderungen am Spiel VERSION hochzählen.
-const VERSION='v1';
+const VERSION='v2';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 const MEDIA=["media/video01.mp4","media/video02.mp4","media/video03.mp4","media/video04.mp4","media/video05.mp4","media/video06.mp4","media/video07.mp4","media/video08.mp4","media/video09.mp4","media/video10.mp4","media/video11.mp4","media/video12.mp4","media/video13.mp4","media/video14.mp4"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
